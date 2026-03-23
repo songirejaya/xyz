@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('blogs', function (Blueprint $table) {
+            $table->text('short_description')->nullable();
+            $table->string('main_image')->nullable();
+            $table->string('slug')->unique()->nullable();
+            $table->longText('full_content')->nullable();
+            $table->json('gallery_images')->nullable();
+            $table->string('tags')->nullable();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('blogs', function (Blueprint $table) {
+            $table->dropColumn([
+                'short_description',
+                'main_image',
+                'slug',
+                'full_content',
+                'gallery_images',
+                'tags'
+            ]);
+        });
+    }
+};
